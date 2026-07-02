@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Learning Evaluation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Adaptive Learning Style Assessment</h2>
+        <form method="POST" class="card form-quiz">
+            <div class="quiz-group">
+                <p><strong>1. When assembling something brand new, how do you prefer to start?</strong></p>
+                <label><input type="radio" name="q1" value="V" required> Watching an educational video diagram walkthrough.</label><br>
+                <label><input type="radio" name="q1" value="R"> Reading the textual instruction manual thoroughly.</label><br>
+                <label><input type="radio" name="q1" value="K"> Jumping right in and figuring it out physically as I build.</label>
+            </div>
+            <div class="quiz-group">
+                <p><strong>2. Which type of course material is easiest for you to remember?</strong></p>
+                <label><input type="radio" name="q2" value="V" required> Multi-colored charts and interactive visual maps.</label><br>
+                <label><input type="radio" name="q2" value="R"> Clear bulleted textual documentation and essays.</label><br>
+                <label><input type="radio" name="q2" value="K"> Coding sandboxes, lab challenges, and project assembly tasks.</label>
+            </div>
+            <button type="submit" class="btn">Calculate My Framework Archetype</button>
+        </form>
+    </div>
+</body>
+</html>

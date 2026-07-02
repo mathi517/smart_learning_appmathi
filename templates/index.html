@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Learning AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        Smart-Learning AI
+    </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('login') }}">Login</a>
+
+        <a href="{{ url_for('register') }}" class="btn">
+            Sign Up
+        </a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <h1>Accelerate Your Studies with AI</h1>
+
+    <p>
+        Transform lecture videos to text, analyze diagrams,
+        and generate adaptive mock testing environments instantly.
+    </p>
+
+    <a href="{{ url_for('register') }}" class="btn">
+        Get Started For Free
+    </a>
+
+</section>
+
+</body>
+</html>

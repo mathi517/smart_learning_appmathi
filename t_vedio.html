@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Video to Text - Smart Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-layout">
+        <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+        <h2>AI Video Transcription Engine</h2>
+        <form method="POST" enctype="multipart/form-data" class="upload-form">
+            <input type="file" name="video" accept="video/*" required>
+            <button type="submit" class="btn">Process and Transcribe Video</button>
+        </form>
+
+        {% if transcript %}
+            <div class="result-box">
+                <h3>Generated Transcript</h3>
+                <p>{{ transcript }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

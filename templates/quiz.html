@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Generated Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="quiz-container">
+        <a href="{{ url_for('dashboard') }}" class="back-link">Back to Dashboard</a>
+
+        {% if not quiz_open %}
+            <div class="quiz-locked">
+                <h2>Go and come weekend!</h2>
+                <p>The weekly 30-question quiz opens every Saturday and Sunday.</p>
+            </div>
+        {% else %}
+            <div class="quiz-header">
+                <h2>AI Generated Quiz Session</h2>
+                <p>Answer all 30 questions. Each correct answer gives 1 mark.</p>
+                <span>Maximum Marks: 30</span>
+            </div>
+
+            <form method="POST" class="quiz-form">
+                {% for q in questions %}
+                    <div class="question-block">
+                        <p><strong>Q{{ loop.index }}: {{ q.q }}</strong></p>
+                        <div class="options-grid">
+                            {% for option in q.options %}
+                                <label>
+                                    <input type="radio" name="q_{{ q.id }}" value="{{ option }}" required>
+                                    <span>{{ option }}</span>
+                                </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn quiz-submit">Submit Assessment</button>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>

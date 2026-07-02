@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Learning Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Smart Learning Platform</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>Video To Text</h2>
+            <p>Upload a video and extract text automatically.</p>
+            <a href="{{ url_for('video_to_text') }}">
+                <button>Open</button>
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Image Analysis</h2>
+            <p>Upload a diagram or image and get a quick AI-style explanation.</p>
+            <a href="{{ url_for('image_analysis') }}">
+                <button>Open</button>
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Quiz</h2>
+            <p>Take a short quiz and earn XP for the leaderboard.</p>
+            <a href="{{ url_for('quiz') }}">
+                <button>Open</button>
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Courses</h2>
+            <p>View courses matched to your learning style.</p>
+            <a href="{{ url_for('courses') }}">
+                <button>Open</button>
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Profile</h2>
+            <p>Update your account and learning style.</p>
+            <a href="{{ url_for('profile') }}">
+                <button>Open</button>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

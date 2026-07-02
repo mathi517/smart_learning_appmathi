@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses - Smart Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        <h2>Recommended Courses</h2>
+        <p>Your learning style: <strong>{{ current_user.learning_style }}</strong></p>
+
+        {% for course in courses %}
+            <div class="card">
+                <h3>{{ course.title }}</h3>
+                <p>{{ course.description }}</p>
+                <p>{{ course.category }} | {{ course.difficulty }} | {{ course.style_type }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

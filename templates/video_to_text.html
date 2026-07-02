@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video to Text - Smart Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-layout">
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        <h2>AI Video Transcription Engine</h2>
+        <form method="POST" enctype="multipart/form-data" class="upload-form">
+            <label class="full-row" for="concept">Concept or Topic</label>
+            <input
+                class="full-row text-input"
+                id="concept"
+                type="text"
+                name="concept"
+                value="{{ concept or '' }}"
+                placeholder="Example: Quantum Computing, Photosynthesis, Database Normalization"
+            >
+            <input type="file" name="video" accept="video/*" required>
+            <button type="submit" class="btn">Process and Transcribe Video</button>
+        </form>
+
+        {% if error %}
+            <div class="result-box error-box">
+                <h3>Transcription Issue</h3>
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+
+        {% if transcript %}
+            <div class="result-box">
+                <h3>Generated Transcript</h3>
+                <p>{{ transcript }}</p>
+            </div>
+        {% endif %}
+
+        {% if key_points %}
+            <div class="result-box">
+                <h3>Key Points</h3>
+                <ul class="key-points">
+                    {% for point in key_points %}
+                        <li>{{ point }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
